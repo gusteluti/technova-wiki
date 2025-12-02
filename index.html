@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>TechNova – Manual de Operações da Rede</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="styles.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <span class="logo-mark">TN</span>
+      <div class="logo-text">
+        <h1>TechNova Network Wiki</h1>
+        <p>Manual de Operações e Blueprint da Expansão</p>
+      </div>
+    </div>
+
+    <nav class="top-nav">
+      <a href="#fase1">Fase 1 – LAN</a>
+      <a href="#fase2">Fase 2 – Roteamento</a>
+      <a href="#fase3">Fase 3 – Gerenciamento</a>
+      <a href="#blueprint">Blueprint</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card intro-card">
+        <h2>Cenário</h2>
+        <p>
+          A <strong>TechNova</strong> está migrando de uma pequena sala para um
+          <strong>edifício corporativo</strong>. Nosso papel é atuar como
+          <strong>Arquitetos de Rede</strong>, projetando a nova infraestrutura
+          lógica e física e registrando as decisões nesta Wiki.
+        </p>
+      </section>
+
+      <section class="card quick-links">
+        <h3>Atalhos</h3>
+        <ul>
+          <li><a href="#csma">1. CSMA/CD &amp; Switches</a></li>
+          <li><a href="#vlans">2. VLANs &amp; Trunking</a></li>
+          <li><a href="#arp">3. ARP &amp; MAC</a></li>
+          <li><a href="#ospf">4. OSPF (Intra-AS)</a></li>
+          <li><a href="#bgp">5. BGP (Inter-AS)</a></li>
+          <li><a href="#sdn">6. SDN &amp; OpenFlow</a></li>
+          <li><a href="#icmp">7. ICMP &amp; Traceroute</a></li>
+          <li><a href="#snmp">8. SNMP &amp; MIB</a></li>
+          <li><a href="#blueprint">Blueprint da Topologia</a></li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="content">
+
+      <!-- FASE 1 -->
+      <section id="fase1" class="phase">
+        <h2>Fase 1 – A Fundação da LAN (Camada de Enlace)</h2>
+        <p class="phase-context">
+          Objetivo: projetar uma rede cabeada robusta, eliminando problemas de
+          colisão, lentidão e falta de segurança presentes na rede antiga.
+        </p>
+
+        <!-- 1. CSMA/CD -->
+        <article id="csma" class="card challenge">
+          <h3>1. Do Caos à Ordem – CSMA/CD e Switches Ethernet</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                A rede antiga operava em um <strong>barramento compartilhado</strong>,
+                gerando colisões constantes no meio físico.
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Explicar como o protocolo <strong>CSMA/CD</strong> lida com colisões.</li>
+                <li>Detalhar por que switches modernos praticamente eliminam colisões.</li>
+                <li>Comentar o papel do <strong>full-duplex</strong> nesse cenário.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              O protocolo CSMA/CD (Carrier Sense Multiple Access with Collision Detection) organiza a comunicação em redes antigas baseadas em barramento, onde vários dispositivos compartilham o mesmo meio físico.
+              </p>
+              <p>
+              Antes de transmitir, o computador "escuta" o canal para verificar se está livre. Se dois dispositivos transmitirem simultaneamente e ocorrer uma colisão, ambos interrompem a transmissão e aguardam um tempo aleatório determinado pelo algoritmo de backoff exponencial antes de tentar novamente.
+              </p>
+              <p>
+              Na TechNova, adotamos switches Ethernet modernos operando em full-duplex. Cada equipamento passa a utilizar uma porta dedicada no switch, eliminando a disputa pelo meio e tornando o CSMA/CD praticamente obsoleto, já que não há mais colisões no enlace físico.
+              </p>
+
+          </div>
+        </article>
+
+        <!-- 2. VLANs -->
+        <article id="vlans" class="card challenge">
+          <h3>2. Segmentação Inteligente – VLANs e Trunking</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                Engenharia, Vendas e Financeiro compartilham os mesmos switches.
+                O tráfego precisa ser isolado para segurança e organização.
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>
+                  Propor uma solução usando <strong>VLANs baseadas em porta</strong>.
+                </li>
+                <li>
+                  Mostrar como o protocolo <strong>802.1Q</strong> modifica o quadro
+                  Ethernet ao passar por links <strong>trunk</strong>.
+                </li>
+                <li>
+                  Indicar qual campo é adicionado ao cabeçalho para identificar a VLAN.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              Para garantir segurança e organização, adotamos VLANs baseadas em portas de switch:
+              </p>
+              <ul>
+                <li>VLAN 10 – Engenharia</li>
+                <li>VLAN 20 – Vendas</li>
+                <li>VLAN 30 – Financeiro</li>
+              </ul>
+              <p>
+              Cada departamento opera isoladamente, mesmo compartilhando os mesmos equipamentos físicos.
+              </p>
+              <p>
+              Nos links trunk entre switches utilizamos o padrão IEEE 802.1Q, que adiciona uma tag ao cabeçalho Ethernet. Essa tag contém o VLAN ID, permitindo que os switches identifiquem corretamente a qual rede virtual cada frame pertence.
+              </p>
+              <p>
+              Esse mecanismo garante segregação lógica, maior segurança organizacional e melhor controle de tráfego.
+              </p>
+
+          </div>
+        </article>
+
+        <!-- 3. ARP -->
+        <article id="arp" class="card challenge">
+          <h3>3. A Cola da Rede – Endereçamento MAC e ARP</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                Um computador recém-conectado conhece apenas o IP do servidor de
+                arquivos e precisa enviar dados na rede local.
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Descrever o ciclo de vida do protocolo <strong>ARP</strong>.</li>
+                <li>Quem envia a mensagem de <strong>broadcast</strong> e o que ela pergunta?</li>
+                <li>Como é a resposta <strong>unicast</strong> e o que ela contém?</li>
+                <li>Papel da <strong>Tabela ARP (cache)</strong> e do tempo de vida (TTL).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              Quando um computador deseja se comunicar com outro dispositivo na mesma rede, ele conhece apenas o endereço IP de destino, não o endereço MAC.
+              </p>
+              <p>
+              Nesse momento, ele envia uma ARP Request em broadcast perguntando: "Quem tem este IP?".
+              </p>
+              <p>
+              O dispositivo correto responde via ARP Reply em unicast, informando seu endereço MAC.
+              </p>
+              <p>
+              A máquina solicitante armazena essa informação em sua Tabela ARP (cache) com um tempo de validade (TTL). Caso não seja usada por um período determinado, a entrada expira, evitando o uso de dados desatualizados.
+              </p>
+
+          </div>
+        </article>
+      </section>
+
+      <!-- FASE 2 -->
+      <section id="fase2" class="phase">
+        <h2>Fase 2 – O Cérebro da Rede (Plano de Controle)</h2>
+        <p class="phase-context">
+          Objetivo: escolher protocolos de roteamento que garantam convergência rápida,
+          redundância e boa conexão com a Internet.
+        </p>
+
+        <!-- 4. OSPF -->
+        <article id="ospf" class="card challenge">
+          <h3>4. Encontrando o Melhor Caminho – Roteamento Intra-AS (OSPF)</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                A rede interna possui diversos roteadores e caminhos redundantes.
+                É necessário um protocolo que conheça a topologia e converja rápido.
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Justificar a escolha do <strong>OSPF</strong> ao invés do <strong>RIP</strong>.</li>
+                <li>Explicar o uso do algoritmo de <strong>Dijkstra</strong> em OSPF.</li>
+                <li>Definir o conceito de <strong>Link State Broadcast</strong> e de área OSPF.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              Escolhemos o OSPF por ser um protocolo baseado no estado do enlace, diferente do RIP que utiliza apenas contagem de saltos.
+              </p>
+              <p>
+              O OSPF constrói um mapa completo da topologia da rede e calcula automaticamente o caminho mais eficiente com base no algoritmo de Dijkstra.
+              </p>
+              <p>
+              Utilizamos OSPF por sua rápida convergência, escalabilidade e suporte a grandes redes organizadas por áreas, sendo a Área 0 a área backbone principal da TechNova.
+              </p>
+              <p>
+              Cada roteador dissemina suas informações através de mensagens de estado de enlace (LSA) para que toda a rede possua uma visão unificada da topologia.
+              </p>
+
+          </div>
+        </article>
+
+        <!-- 5. BGP -->
+        <article id="bgp" class="card challenge">
+          <h3>5. A Internet Global – Roteamento Inter-AS (BGP)</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                A TechNova precisa anunciar seus endereços públicos para o mundo
+                através de dois provedores distintos (ISP A e ISP B).
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Introduzir o protocolo <strong>BGP</strong> como padrão para roteamento entre AS.</li>
+                <li>Diferenciar <strong>eBGP</strong> e <strong>iBGP</strong>.</li>
+                <li>Explicar como políticas de roteamento influenciam desempenho e redundância.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              O BGP é o protocolo responsável pelo roteamento na internet, operando entre Sistemas Autônomos (AS).
+              </p>
+              <p>
+              A TechNova utiliza eBGP para comunicação com provedores externos e iBGP internamente para distribuição de rotas.
+              </p>
+              <p>
+              Políticas de roteamento permitem controlar por qual provedor o tráfego deve sair, preferindo caminhos mais curtos ou mais rápidos. Em caso de falha de um ISP, o BGP automaticamente redireciona o tráfego para o segundo provedor.
+              </p>
+              <p>
+              Utilizamos atributos como AS-PATH e LOCAL_PREF para definir prioridades e otimizar o desempenho da conexão.
+              </p>
+
+          </div>
+        </article>
+
+        <!-- 6. SDN -->
+        <article id="sdn" class="card challenge">
+          <h3>6. O Futuro é Programável – SDN (Software Defined Networking)</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Problema</h4>
+              <p>
+                O CEO quer alterar fluxos de tráfego complexos sem reconfigurar manualmente
+                cada equipamento de rede.
+              </p>
+            </div>
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Apresentar uma arquitetura <strong>SDN</strong> para a TechNova.</li>
+                <li>Comparar o modelo “<em>per-router control plane</em>” com o controle centralizado.</li>
+                <li>Descrever a função do <strong>controlador SDN</strong> e do protocolo <strong>OpenFlow</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              A arquitetura SDN separa o plano de controle do plano de dados.
+              </p>
+              <p>
+              Os switches tornam-se dispositivos simples de encaminhamento e toda a inteligência da rede passa a ser centralizada em um controlador SDN.
+              </p>
+              <p>
+              O protocolo OpenFlow permite ao controlador instalar regras de fluxo nos switches, determinando como os pacotes devem ser tratados.
+              </p>
+              <p>
+              Isso proporciona flexibilidade, automação e gerenciamento centralizado, permitindo alterações complexas com poucos comandos e reduzindo erros humanos.
+              </p>
+
+          </div>
+        </article>
+      </section>
+
+      <!-- FASE 3 -->
+      <section id="fase3" class="phase">
+        <h2>Fase 3 – Gerenciamento e Diagnóstico (Síntese)</h2>
+        <p class="phase-context">
+          Objetivo: garantir monitoramento proativo, diagnóstico de falhas e visibilidade
+          do desempenho da rede TechNova.
+        </p>
+
+        <!-- 7. ICMP -->
+        <article id="icmp" class="card challenge">
+          <h3>7. Detetive de Rede – ICMP e Traceroute</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>
+                  Explicar tecnicamente como o <strong>traceroute</strong> utiliza mensagens
+                  ICMP (por exemplo, “TTL Exceeded”).
+                </li>
+                <li>
+                  Relacionar cada salto (roteador) do caminho com o endereço IP exibido.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              O comando traceroute funciona enviando pacotes com valores crescentes de TTL (Time To Live).
+              </p>
+              <p>
+              Cada roteador que recebe um pacote com TTL igual a zero descarta o pacote e responde com uma mensagem ICMP do tipo "Time Exceeded".
+              </p>
+              <p>
+              Dessa forma, o computador de origem identifica cada roteador do caminho até o destino, exibindo os IPs de todos os saltos intermediários.
+              </p>
+              <p>
+              O traceroute permite diagnosticar falhas, atrasos e identificar gargalos na rede.
+              </p>
+
+          </div>
+        </article>
+
+        <!-- 8. SNMP -->
+        <article id="snmp" class="card challenge">
+          <h3>8. Vigilância Constante – SNMP e MIB</h3>
+
+          <div class="challenge-grid">
+            <div>
+              <h4>Atividade</h4>
+              <ul>
+                <li>Indicar o protocolo de gerenciamento escolhido (SNMP).</li>
+                <li>Descrever o modelo <strong>Gerente–Agente</strong> em SNMP.</li>
+                <li>Explicar o papel da <strong>MIB</strong> como base de dados operacional.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="answer">
+            <h4>Resposta da Equipe TechNova</h4>
+              <p>
+              O protocolo SNMP utiliza o modelo Gerente-Agente.
+              </p>
+              <p>
+              O gerente consulta os dispositivos em busca de informações como uso de CPU, memória, temperatura e tráfego de rede.
+              </p>
+              <p>
+              Esses dados ficam organizados na MIB (Management Information Base), que funciona como um banco de dados de desempenho dos equipamentos.
+              </p>
+              <p>
+              Também utilizamos SNMP Traps, que são alertas automáticos enviados quando ocorre uma falha, sem necessidade de consulta periódica.
+              </p>
+
+          </div>
+        </article>
+      </section>
+
+      <!-- BLUEPRINT -->
+      <section id="blueprint" class="phase blueprint-section">
+        <h2>Blueprint da Topologia da TechNova</h2>
+        <p class="phase-context">
+          Abaixo está o diagrama de topologia da rede:
+        </p>
+
+        <div class="blueprint-wrapper card">
+          <img src="blueprint-topologia.png"
+               alt="Blueprint da topologia de rede da TechNova">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>Gustavo Santos Steluti - 23016017</p>
+    <p>João Pedro Costa Malta - 23002743</p>
+    <p>João Pedro Simões - 19072362</p>
+  </footer>
+</body>
+</html>
